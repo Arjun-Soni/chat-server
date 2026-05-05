@@ -40,11 +40,13 @@ chat-server/
 
 ## Quick Start
 
-### Prerequisites
+### Local Development (Without Docker)
+
+#### Prerequisites
 - Python 3.11+
 - PostgreSQL (SQLite supported for development)
 
-### Installation
+#### Installation
 
 1. Create and activate virtual environment:
 ```bash
@@ -71,6 +73,85 @@ python -m uvicorn src.chat_server.main:app --reload --host 0.0.0.0 --port 8000
 5. Access the application:
 - Web Client: http://localhost:8000
 - API Documentation: http://localhost:8000/docs
+
+### Docker Deployment
+
+#### Prerequisites
+- Docker
+- Docker Compose
+
+#### Quick Start with Docker Compose
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd chat-server
+```
+
+2. Start the application:
+```bash
+docker-compose up
+```
+
+3. Access the application:
+- Web Client: http://localhost:8000
+- API Documentation: http://localhost:8000/docs
+- PostgreSQL: localhost:5432
+
+The docker-compose setup includes:
+- FastAPI application server
+- PostgreSQL database with automatic migrations
+- Volume mounts for live code reloading
+- Health checks for both services
+
+#### Running with Docker (Production)
+
+1. Build the image:
+```bash
+docker build -t chatserver:latest .
+```
+
+2. Run the container:
+```bash
+docker run -p 8000:8000 \
+  -e DATABASE_URL="postgresql+asyncpg://user:pass@db:5432/chatdb" \
+  -e DEBUG=false \
+  chatserver:latest
+```
+
+### Testing
+
+#### Run All Tests
+
+```bash
+pytest
+```
+
+#### Run Tests with Coverage
+
+```bash
+pytest --cov=src/chat_server tests/
+```
+
+#### Run Specific Test File
+
+```bash
+pytest tests/test_api.py -v
+```
+
+#### Run Tests in Watch Mode
+
+```bash
+pytest-watch
+```
+
+#### Test Categories
+
+- **test_config.py**: Configuration loading and validation
+- **test_repositories.py**: Database operations and queries
+- **test_message_service.py**: Message processing and formatting
+- **test_room_manager.py**: Room management and client tracking
+- **test_api.py**: REST API endpoints
 
 ## API Reference
 
